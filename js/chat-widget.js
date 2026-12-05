@@ -229,7 +229,7 @@
      GREETING
   ───────────────────────────────────────────── */
   function sendBotGreeting() {
-    const greeting = "Hey there! 👋 I'm the TechGuru assistant. I can answer questions about our services, pricing, timelines, and booking — instantly.\n\nTo get started — what's your name?";
+    const greeting = "Hey there! 👋 I'm the TECHGURU Studio assistant. I can answer questions about our services, pricing, timelines, and booking — instantly.\n\nTo get started — what's your name?";
     appendMessage("assistant", greeting);
     state.leadStage = "asked_name";
   }
@@ -287,8 +287,8 @@
         },
         body: JSON.stringify({
           access_key: "79ea5629-dbba-4cfe-95e6-930e25f542e5",
-          subject: "New Chat Lead — TechGuru",
-          from_name: "TechGuru Website",
+          subject: "New Chat Lead — TECHGURU Studio",
+          from_name: "TECHGURU Studio Website",
           name: (name || "Unknown").slice(0, 100),
           email: email,
           message: ("Lead captured via chat widget.\n\nContext:\n" + context).slice(0, 5000),
