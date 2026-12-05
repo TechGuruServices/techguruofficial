@@ -415,6 +415,7 @@ h1,h2,h3,p,ul{margin:0}
 .pg-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:clamp(.4rem,1.4vw,1rem);margin:clamp(1.8rem,4vw,2.6rem) 0}
 .pg-node{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:1.3rem 1rem;border-radius:20px;background:rgba(8,10,15,.55);border:1px solid var(--pg-hair);transition:transform .5s var(--pg-e),border-color .4s}
 .pg-node:hover{transform:translateY(-4px);border-color:rgba(52,211,153,.5)}
+a.pg-node{color:inherit;text-decoration:none}
 .pg-node-n{display:grid;place-items:center;width:34px;height:34px;margin-bottom:.4rem;border-radius:50%;font:800 .85rem var(--pg-display);color:#04130d;background:linear-gradient(135deg,var(--pg-g),var(--pg-t));}
 .pg-node b{font:700 1.02rem var(--pg-display)}
 .pg-node em{font-style:normal;font-size:.86rem;color:var(--pg-muted)}
@@ -665,13 +666,70 @@ html{padding-top:env(safe-area-inset-top,0px)}
       @keyframes spin{to{--ang:360deg}}
     </style>
     <nav class="pg-chips-a rv" style="--dl:1200ms" aria-label="Jump to a product">
-      <a class="chip rr" href="#review-rocket"><span class="chip-top"><img src="images/icons/review-rocket-icon.png" alt="" width="40" height="40">Review Rocket</span><span class="chip-tag">Get the review the moment the job is done.</span></a>
+      <a class="tinkl" href="#tinkl"><span class="tinkl-inner"><span class="chip-top"><img src="images/icons/tinkl-icon.png" alt="" width="40" height="40">TINKL.</span><span class="chip-tag">EVERY POTTY, PERFECTLY TRACKED.</span></span></a>
       <a class="chip ec" href="#estimate-closer"><span class="chip-top"><img src="images/icons/estimate-closer-icon.png" alt="" width="40" height="40">Estimate Closer</span><span class="chip-tag">Quote it. Follow up. Close it.</span></a>
+      <a class="chip rr" href="#review-rocket"><span class="chip-top"><img src="images/icons/review-rocket-icon.png" alt="" width="40" height="40">Review Rocket</span><span class="chip-tag">Get the review the moment the job is done.</span></a>
       <a class="chip cp" href="#custom-pwa"><span class="chip-top"><img src="images/icons/nav-icon-new.webp" alt="" width="40" height="40">Custom Web Apps</span><span class="chip-tag">Software shaped like your business, not the other way around.</span></a>
       <a class="chip ts" href="#terrascope"><span class="chip-top"><img src="images/icons/terrascope-icon.png" alt="" width="40" height="40">TerraScope</span><span class="chip-tag">Price the job from the truck, not the office.</span></a>
       <a class="chip dg" href="#demoglide"><span class="chip-top"><img src="https://lh3.googleusercontent.com/e5Hk53v9Jb80P4oKGZaUyFD-s3BJM_QG15fz4ONt51NWxzcv7V_EpspQiGyaAKfyBsEQA1vW2VPSB1xFbLgGGJmh=s60" alt="" width="40" height="40">DemoGlide</span><span class="chip-tag">Capture a 10–30s site tour, without screen-recording software.</span></a>
-      <a class="tinkl" href="#tinkl"><span class="tinkl-inner"><span class="chip-top"><img src="images/icons/tinkl-icon.png" alt="" width="40" height="40">TINKL.</span><span class="chip-tag">EVERY POTTY, PERFECTLY TRACKED.</span></span></a>
     </nav>
+  </div>
+</section>
+
+<!-- TINKL SHOWCASE -->
+<section class="pg-section" id="tinkl">
+  <div class="pg-wrap">
+    <div class="pg-suite rv" style="--a:#f59e0b;--b:#f472b6" aria-labelledby="tk-h">
+      <p class="pg-kicker"><i></i>The flagship &middot; TECHGURU Studio</p>
+      <img src="images/icons/tinkl-icon.png" alt="TINKL. paw logo" width="72" height="72" loading="lazy" style="border-radius:16px;margin-bottom:.8rem">
+          <h2 class="pg-h2" id="tk-h">TINKL. — <span class="pg-grad">pet health, handled.</span></h2>
+      <div class="tk-grid">
+        <div>
+          <p class="pg-lead" style="margin-top:.4rem">The pet health tracker I built for my own dog, Honey. Log medications, vet visits, weights, and daily routines, keep every record in one place — and hand your vet a clean, one-click PDF instead of a shoebox of paperwork.</p>
+          <ul class="tk-points">
+            <li>Daily meds, vet records, weights &amp; potty patterns — logged in seconds</li>
+            <li>One-click PDF health report, ready for any vet visit</li>
+            <li>Free to use — web, any phone, and now on the Microsoft Store</li>
+          </ul>
+          <p style="margin:1.1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap">
+            <a class="pg-btn pg-btn-primary" href="https://tinkl.techguruofficial.us">Open TINKL. — free &amp; live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="pg-btn pg-btn-ghost" href="https://apps.microsoft.com/detail/9nmw4d6qsmc9" target="_blank" rel="noopener">Get TINKL. free — Microsoft Store</a>
+            <a class="pg-btn pg-btn-ghost" href="https://book.techguruofficial.us/?demo=tinkl" target="_blank" rel="noopener">Vet clinics: book a 20-min demo</a>
+          </p>
+          <p style="margin:.7rem 0 0">Prefer an installed app on Windows? Free, one-click install, updates automatically.</p>
+        </div>
+        <div class="tk-visual">
+          <video class="tk-loader-vid" src="images/tinkl-loader-preview.mp4" autoplay muted loop playsinline aria-label="TINKL. official loader preview"></video>
+          <p class="tk-vid-cap">The official loader — paw fades into Honey on first launch</p>
+        </div>
+      </div>
+      <aside class="tk-promo" aria-label="Founding Clinics offer" style="margin-top:1.1rem">
+        <h3>🏥 Founding Clinics — first 10</h3>
+        <p>The first 10 clinics to join the founding list get a <strong>free 90-day pilot</strong> when the TINKL. clinic portal launches, <strong>founding-rate pricing locked</strong>, and a direct line to shape the features your front desk actually needs.</p>
+        <p style="margin-top:.5rem">No payment now. Just your name on the list — and a 20-minute demo when you're ready.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SUITE -->
+<section class="pg-section">
+  <div class="pg-wrap">
+    <div class="pg-suite pg-center rv" aria-labelledby="suite-h">
+      <p class="pg-kicker"><i></i>Coming together</p>
+      <h2 class="pg-h2" id="suite-h">The Contractor <span class="pg-grad">Growth Suite</span></h2>
+      <p class="pg-lead">Win the job, earn the review — one connected workflow instead of separate tools.</p>
+      <div class="pg-flow">
+        <a class="pg-node" href="#estimate-closer"><span class="pg-node-n">1</span><b>Estimate Closer</b><em>wins the job</em></a>
+        <span class="pg-link" aria-hidden="true" style="--dl:0s"></span>
+        <a class="pg-node" href="#contractor-pro"><span class="pg-node-n">2</span><b>Contractor Pro</b><em>runs the crew</em></a>
+        <span class="pg-link" aria-hidden="true" style="--dl:1.2s"></span>
+        <a class="pg-node" href="#review-rocket"><span class="pg-node-n">3</span><b>Review Rocket</b><em>gets the review</em></a>
+      </div>
+      <div class="pg-suite-price">
+        <p><strong>Contractor Pro is live now</strong> — the CRM + Field Time Tracker + Review Dispatch suite is ready to use. <a href="https://demo.crm.techguruofficial.us">Try the live demo</a> (demo login: admin@contractor.local). Estimate Closer and Review Rocket are live now too — install them free from their cards below.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -687,7 +745,79 @@ html{padding-top:env(safe-area-inset-top,0px)}
     <div class="pg-stack">
       <span class="pg-rail" aria-hidden="true"></span>
 
-      <!-- 01 REVIEW ROCKET -->
+      <!-- 01 ESTIMATE CLOSER -->
+      <div class="pc-item" id="estimate-closer">
+        <span class="pc-node" aria-hidden="true"></span>
+        <article class="pc rv" style="--a:#64dedf;--b:#4a6cf7" aria-labelledby="ec-h">
+          <div>
+            <header class="pc-head">
+              <div class="pc-icon" aria-hidden="true"><img src="images/icons/estimate-closer-icon.png" alt="" width="54" height="54" loading="lazy"></div>
+              <div>
+                <span class="pc-status live"><i></i>Live on Microsoft Edge Add-ons</span>
+                <span class="pc-kind">Edge extension · Sales follow-up</span>
+              </div>
+              <span class="pc-num" aria-hidden="true">01</span>
+            </header>
+            <h3 class="pc-title" id="ec-h">Estimate Closer</h3>
+            <p class="pc-punch">Never lose a quoted job to silence again.</p>
+            <p class="pc-offer">Launch offer — the first 10 contractors in get a free 1:1 setup call and the founding rate locked for good.</p>
+            <p class="pc-desc">Log every estimate in seconds, track it through the pipeline, and send a polished follow-up message with one tap. <strong>One recovered job pays for years.</strong></p>
+            <ul class="pc-steps">
+              <li>15-second estimate logging</li>
+              <li>Pipeline board with status filters and search</li>
+              <li>Notes and categories on every estimate, plus JSON export</li>
+            </ul>
+          </div>
+          <aside class="pc-buy" aria-label="Estimate Closer pricing">
+            <p class="pc-buy-h">Pricing</p>
+            <p class="pc-big">$9.99<span style="font-size:.95rem;font-weight:600;color:var(--pg-faint)">/mo</span><small>or $99/yr — one price, no per-job fees</small></p>
+            <a class="pg-btn pg-btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/hgdejojgpndmkhfgiaolmionhjpagnee">Install Free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p style="margin:.6rem 0 0;font-size:.9rem;color:var(--pg-faint)">Free to install. Pro ($9.99/mo or $99/yr) unlocks automated reminders, Analytics, and CSV export.</p>
+            <div class="pc-rows">
+              <p class="pc-buy-h">Learn more</p>
+              <a class="pc-row" href="https://techguruofficial.us/estimate-closer.html"><span>See pricing details</span><b>→</b></a>
+            </div>
+          </aside>
+        </article>
+      </div>
+
+<!-- 02 CONTRACTOR PRO -->
+      <div class="pc-item" id="contractor-pro">
+        <span class="pc-node" aria-hidden="true"></span>
+        <article class="pc rv" style="--a:#f97316;--b:#ea580c" aria-labelledby="cp-h">
+          <div>
+            <header class="pc-head">
+              <div class="pc-icon" aria-hidden="true"><img src="images/icons/contractor-pro-icon.png" alt="" width="54" height="54" loading="lazy"></div>
+              <div>
+                <span class="pc-status live"><i></i>Live on Microsoft Store</span>
+                <span class="pc-kind">Web app · CRM, time &amp; reviews</span>
+              </div>
+              <span class="pc-num" aria-hidden="true">02</span>
+            </header>
+            <h3 class="pc-title" id="cp-h">Contractor Pro</h3>
+            <p class="pc-punch">Your whole crew, in one app.</p>
+            <p class="pc-desc">CRM + Field Time Tracker + Review Dispatch in one fast app — pipeline, clock-in/out, and review requests from the job site. Built for plumbers, HVAC, electricians, roofers, and crews who work in the field, not behind a desk.</p>
+            <ul class="pc-steps">
+              <li>Pipeline, customers &amp; jobs in one place</li>
+              <li>Field time tracking with clock-in/out</li>
+              <li>Review requests sent from the job site</li>
+            </ul>
+          </div>
+          <aside class="pc-buy" aria-label="Contractor Pro pricing">
+            <p class="pc-buy-h">Pricing</p>
+            <p class="pc-big">$9.99<span style="font-size:.95rem;font-weight:600;color:var(--pg-faint)">/mo</span><small>after a 14-day free trial</small></p>
+            <a class="pg-btn pg-btn-primary" href="https://demo.crm.techguruofficial.us">Try the live demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p style="margin:.6rem 0 0;font-size:.9rem;color:var(--pg-faint)">Demo login: admin@contractor.local</p>
+            <div class="pc-rows">
+              <p class="pc-buy-h">Go further</p>
+              <a class="pc-row" href="https://apps.microsoft.com/detail/9N1V9390VPVR"><span>Microsoft Store</span><b>Get it &rarr;</b></a>
+              <a class="pc-row" href="https://crm.techguruofficial.us"><span>Open Contractor Pro</span><b>&rarr;</b></a>
+            </div>
+          </aside>
+        </article>
+      </div>
+
+<!-- 03 REVIEW ROCKET -->
       <div class="pc-item" id="review-rocket">
         <span class="pc-node" aria-hidden="true"></span>
         <article class="pc rv is-flag" style="--a:#34d399;--b:#64dedf" aria-labelledby="rr-h">
@@ -698,7 +828,7 @@ html{padding-top:env(safe-area-inset-top,0px)}
                 <span class="pc-status live"><i></i>Live on Chrome Web Store</span>
                 <span class="pc-kind">Browser extension · Reputation</span>
               </div>
-              <span class="pc-num" aria-hidden="true">01</span>
+              <span class="pc-num" aria-hidden="true">03</span>
             </header>
             <h3 class="pc-title" id="rr-h">Review Rocket</h3>
             <p class="pc-punch">Get the review the moment the job is done.</p>
@@ -728,43 +858,7 @@ html{padding-top:env(safe-area-inset-top,0px)}
         </article>
       </div>
 
-      <!-- 02 ESTIMATE CLOSER -->
-      <div class="pc-item" id="estimate-closer">
-        <span class="pc-node" aria-hidden="true"></span>
-        <article class="pc rv" style="--a:#64dedf;--b:#4a6cf7" aria-labelledby="ec-h">
-          <div>
-            <header class="pc-head">
-              <div class="pc-icon" aria-hidden="true"><img src="images/icons/estimate-closer-icon.png" alt="" width="54" height="54" loading="lazy"></div>
-              <div>
-                <span class="pc-status live"><i></i>Live on Microsoft Edge Add-ons</span>
-                <span class="pc-kind">Edge extension · Sales follow-up</span>
-              </div>
-              <span class="pc-num" aria-hidden="true">02</span>
-            </header>
-            <h3 class="pc-title" id="ec-h">Estimate Closer</h3>
-            <p class="pc-punch">Never lose a quoted job to silence again.</p>
-            <p class="pc-offer">Launch offer — the first 10 contractors in get a free 1:1 setup call and the founding rate locked for good.</p>
-            <p class="pc-desc">Log every estimate in seconds, track it through the pipeline, and send a polished follow-up message with one tap. <strong>One recovered job pays for years.</strong></p>
-            <ul class="pc-steps">
-              <li>15-second estimate logging</li>
-              <li>Pipeline board with status filters and search</li>
-              <li>Notes and categories on every estimate, plus JSON export</li>
-            </ul>
-          </div>
-          <aside class="pc-buy" aria-label="Estimate Closer pricing">
-            <p class="pc-buy-h">Pricing</p>
-            <p class="pc-big">$9.99<span style="font-size:.95rem;font-weight:600;color:var(--pg-faint)">/mo</span><small>or $99/yr — one price, no per-job fees</small></p>
-            <a class="pg-btn pg-btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/hgdejojgpndmkhfgiaolmionhjpagnee">Install Free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <p style="margin:.6rem 0 0;font-size:.9rem;color:var(--pg-faint)">Free to install. Pro ($9.99/mo or $99/yr) unlocks automated reminders, Analytics, and CSV export.</p>
-            <div class="pc-rows">
-              <p class="pc-buy-h">Learn more</p>
-              <a class="pc-row" href="https://techguruofficial.us/estimate-closer.html"><span>See pricing details</span><b>→</b></a>
-            </div>
-          </aside>
-        </article>
-      </div>
-
-      <!-- 03 CUSTOM PWA -->
+<!-- 04 CUSTOM PWA -->
       <div class="pc-item" id="custom-pwa">
         <span class="pc-node" aria-hidden="true"></span>
         <article class="pc rv" style="--a:#34d399;--b:#a274ff" aria-labelledby="pwa-h">
@@ -775,7 +869,7 @@ html{padding-top:env(safe-area-inset-top,0px)}
                 <span class="pc-status live"><i></i>Available now</span>
                 <span class="pc-kind">Custom build · Any device</span>
               </div>
-              <span class="pc-num" aria-hidden="true">03</span>
+              <span class="pc-num" aria-hidden="true">04</span>
             </header>
             <h3 class="pc-title" id="pwa-h">Custom Progressive Web Apps</h3>
             <p class="pc-punch">Software shaped like your business, not the other way around.</p>
@@ -799,7 +893,7 @@ html{padding-top:env(safe-area-inset-top,0px)}
         </article>
       </div>
 
-      <!-- 04 TERRASCOPE -->
+<!-- 05 TERRASCOPE -->
       <div class="pc-item" id="terrascope">
         <span class="pc-node" aria-hidden="true"></span>
         <article class="pc rv" style="--a:#34d399;--b:#fbbf24" aria-labelledby="ts-h">
@@ -810,7 +904,7 @@ html{padding-top:env(safe-area-inset-top,0px)}
                 <span class="pc-status live"><i></i>Live on the Chrome Web Store</span>
                 <span class="pc-kind">Chrome extension · Takeoffs &amp; bids</span>
               </div>
-              <span class="pc-num" aria-hidden="true">04</span>
+              <span class="pc-num" aria-hidden="true">05</span>
             </header>
             <h3 class="pc-title" id="ts-h">TerraScope</h3>
             <p class="pc-punch">Price the job from the truck, not the office.</p>
@@ -839,7 +933,7 @@ html{padding-top:env(safe-area-inset-top,0px)}
         </article>
       </div>
 
-      <!-- 05 DEMOGLIDE -->
+<!-- 06 DEMOGLIDE -->
       <div class="pc-item" id="demoglide">
         <span class="pc-node" aria-hidden="true"></span>
         <article class="pc rv" style="--a:#a274ff;--b:#64dedf" aria-labelledby="dg-h">
@@ -850,7 +944,7 @@ html{padding-top:env(safe-area-inset-top,0px)}
                 <span class="pc-status live"><i></i>Live on the Chrome Web Store</span>
                 <span class="pc-kind">Chrome extension · Site tours</span>
               </div>
-              <span class="pc-num" aria-hidden="true">05</span>
+              <span class="pc-num" aria-hidden="true">06</span>
             </header>
             <h3 class="pc-title" id="dg-h">DemoGlide</h3>
             <p class="pc-punch">Capture a 10–30s site tour, without screen-recording software.</p>
@@ -873,43 +967,6 @@ html{padding-top:env(safe-area-inset-top,0px)}
           </aside>
         </article>
       </div>
-
-      <!-- 06 CONTRACTOR PRO -->
-      <div class="pc-item" id="contractor-pro">
-        <span class="pc-node" aria-hidden="true"></span>
-        <article class="pc rv" style="--a:#f97316;--b:#ea580c" aria-labelledby="cp-h">
-          <div>
-            <header class="pc-head">
-              <div class="pc-icon" aria-hidden="true"><img src="images/icons/contractor-pro-icon.png" alt="" width="54" height="54" loading="lazy"></div>
-              <div>
-                <span class="pc-status live"><i></i>Live on Microsoft Store</span>
-                <span class="pc-kind">Web app · CRM, time &amp; reviews</span>
-              </div>
-              <span class="pc-num" aria-hidden="true">06</span>
-            </header>
-            <h3 class="pc-title" id="cp-h">Contractor Pro</h3>
-            <p class="pc-punch">Your whole crew, in one app.</p>
-            <p class="pc-desc">CRM + Field Time Tracker + Review Dispatch in one fast app — pipeline, clock-in/out, and review requests from the job site. Built for plumbers, HVAC, electricians, roofers, and crews who work in the field, not behind a desk.</p>
-            <ul class="pc-steps">
-              <li>Pipeline, customers &amp; jobs in one place</li>
-              <li>Field time tracking with clock-in/out</li>
-              <li>Review requests sent from the job site</li>
-            </ul>
-          </div>
-          <aside class="pc-buy" aria-label="Contractor Pro pricing">
-            <p class="pc-buy-h">Pricing</p>
-            <p class="pc-big">$9.99<span style="font-size:.95rem;font-weight:600;color:var(--pg-faint)">/mo</span><small>after a 14-day free trial</small></p>
-            <a class="pg-btn pg-btn-primary" href="https://demo.crm.techguruofficial.us">Try the live demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <p style="margin:.6rem 0 0;font-size:.9rem;color:var(--pg-faint)">Demo login: admin@contractor.local</p>
-            <div class="pc-rows">
-              <p class="pc-buy-h">Go further</p>
-              <a class="pc-row" href="https://apps.microsoft.com/detail/9N1V9390VPVR"><span>Microsoft Store</span><b>Get it &rarr;</b></a>
-              <a class="pc-row" href="https://crm.techguruofficial.us"><span>Open Contractor Pro</span><b>&rarr;</b></a>
-            </div>
-          </aside>
-        </article>
-      </div>
-
     </div>
   </div>
 </section>
@@ -952,64 +1009,7 @@ html{padding-top:env(safe-area-inset-top,0px)}
   </div>
 </section>
 
-<!-- SUITE -->
-<section class="pg-section">
-  <div class="pg-wrap">
-    <div class="pg-suite pg-center rv" aria-labelledby="suite-h">
-      <p class="pg-kicker"><i></i>Coming together</p>
-      <h2 class="pg-h2" id="suite-h">The Contractor <span class="pg-grad">Growth Suite</span></h2>
-      <p class="pg-lead">Win the job, earn the review — one connected workflow instead of separate tools.</p>
-      <div class="pg-flow">
-        <div class="pg-node"><span class="pg-node-n">1</span><b>Estimate Closer</b><em>wins the job</em></div>
-        <span class="pg-link" aria-hidden="true" style="--dl:0s"></span>
-        <div class="pg-node"><span class="pg-node-n">2</span><b>Contractor Pro</b><em>runs the crew</em></div>
-        <span class="pg-link" aria-hidden="true" style="--dl:1.2s"></span>
-        <div class="pg-node"><span class="pg-node-n">3</span><b>Review Rocket</b><em>gets the review</em></div>
-      </div>
-      <div class="pg-suite-price">
-        <p><strong>Contractor Pro is live now</strong> — the CRM + Field Time Tracker + Review Dispatch suite is ready to use. <a href="https://demo.crm.techguruofficial.us">Try the live demo</a> (demo login: admin@contractor.local). Estimate Closer and Review Rocket are live now too — install them free from their cards above.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CLOSING CTA -->
-<!-- TINKL SHOWCASE -->
-<section class="pg-section" id="tinkl">
-  <div class="pg-wrap">
-    <div class="pg-suite rv" style="--a:#f59e0b;--b:#f472b6" aria-labelledby="tk-h">
-      <p class="pg-kicker"><i></i>Also from TECHGURU Studio</p>
-      <img src="images/icons/tinkl-icon.png" alt="TINKL. paw logo" width="72" height="72" loading="lazy" style="border-radius:16px;margin-bottom:.8rem">
-          <h2 class="pg-h2" id="tk-h">TINKL. — <span class="pg-grad">pet health, handled.</span></h2>
-      <div class="tk-grid">
-        <div>
-          <p class="pg-lead" style="margin-top:.4rem">The pet health tracker I built for my own dog, Honey. Log medications, vet visits, weights, and daily routines, keep every record in one place — and hand your vet a clean, one-click PDF instead of a shoebox of paperwork.</p>
-          <ul class="tk-points">
-            <li>Daily meds, vet records, weights &amp; potty patterns — logged in seconds</li>
-            <li>One-click PDF health report, ready for any vet visit</li>
-            <li>Free to use — web, any phone, and now on the Microsoft Store</li>
-          </ul>
-          <p style="margin:1.1rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap">
-            <a class="pg-btn pg-btn-primary" href="https://tinkl.techguruofficial.us">Open TINKL. — free &amp; live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="pg-btn pg-btn-ghost" href="https://apps.microsoft.com/detail/9nmw4d6qsmc9" target="_blank" rel="noopener">Get TINKL. free — Microsoft Store</a>
-            <a class="pg-btn pg-btn-ghost" href="https://book.techguruofficial.us/?demo=tinkl" target="_blank" rel="noopener">Vet clinics: book a 20-min demo</a>
-          </p>
-          <p style="margin:.7rem 0 0">Prefer an installed app on Windows? Free, one-click install, updates automatically.</p>
-        </div>
-        <div class="tk-visual">
-          <video class="tk-loader-vid" src="images/tinkl-loader-preview.mp4" autoplay muted loop playsinline aria-label="TINKL. official loader preview"></video>
-          <p class="tk-vid-cap">The official loader — paw fades into Honey on first launch</p>
-        </div>
-      </div>
-      <aside class="tk-promo" aria-label="Founding Clinics offer" style="margin-top:1.1rem">
-        <h3>🏥 Founding Clinics — first 10</h3>
-        <p>The first 10 clinics to join the founding list get a <strong>free 90-day pilot</strong> when the TINKL. clinic portal launches, <strong>founding-rate pricing locked</strong>, and a direct line to shape the features your front desk actually needs.</p>
-        <p style="margin-top:.5rem">No payment now. Just your name on the list — and a 20-minute demo when you're ready.</p>
-      </aside>
-    </div>
-  </div>
-</section>
-
 <section class="pg-final pg-center rv">
   <div class="pg-wrap">
     <h2 class="pg-h2">Need something <span class="pg-grad">that doesn't exist yet?</span></h2>

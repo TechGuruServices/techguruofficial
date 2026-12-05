@@ -2,7 +2,8 @@
 
 ## Current state snapshot
 
-- Site: GitHub Pages from `main`. Homepage + `/products` now link the Contractor Pro live demo (branch `feature/contractor-pro-demo-links`, PR pending Lucas's merge — nothing deployed yet).
+- Site: GitHub Pages from `main`. Homepage + `/products` now link the Contractor Pro live demo (PR #59 merged).
+- Products page presentation order (Lucas directive, Dec 5, 2026): TINKL. FIRST (flagship), Contractor Growth Suite second, then the lineup with suite apps leading (Estimate Closer → Contractor Pro → Review Rocket). Implemented on branch `reorder/products-tinkl-first` — PR pending Lucas's merge; nothing deployed until he merges. NOTE: homepage (`index.html`) `.va-grid` still ranks Contractor Pro / Review Rocket / Estimate Closer above the TINKL. card — flagged to Lucas, NOT changed (his call).
 - Contractor Pro: live demo https://demo.crm.techguruofficial.us (demo login admin@contractor.local), production https://crm.techguruofficial.us, Microsoft Store https://apps.microsoft.com/detail/9N1V9390VPVR. $9.99/mo after a 14-day free trial.
 - Untracked local files NOT part of any commit: `links.html` is tracked upstream now; `workers/deploy-techguru-api.py` and `.preview-step5/` (local preview screenshots) are untracked — leave alone.
 
@@ -23,3 +24,27 @@
 - Caught and fixed during preview: first products.html edit accidentally dropped DemoGlide's closing `</aside></article></div>` tags, nesting card 06 inside DemoGlide's aside (desktop card rendered squeezed). Restored the closers; re-verified tag balance (article 6/6, aside 9/9 file-wide) and re-shot — card now renders full-width correctly.
 
 **Needs Lucas's tap:** review + merge the PR "Link Contractor Pro demo from homepage + /products" on GitHub. After merge, GitHub Pages deploys from main automatically.
+
+---
+
+## HANDOFF: Products page reorder — TINKL. first, Growth Suite second
+
+**2026-12-05 21:43 UTC / 02:43 PM MST — TECHGURU-MUSE (subagent)**
+
+**Why:** Lucas directed (Dec 5, 2026) that TINKL. — the flagship — must be presented FIRST on the products page, with the Contractor Growth Suite second. The page had the suite (and all six lineup cards) above TINKL. This is now a standing order for all product presentations (also recorded in MEMORY.md).
+
+**What changed (branch `reorder/products-tinkl-first`, from main @ 8b0795b; `products.html` only, a clean block-move diff, 140+/140−):**
+- Scroll order is now: Hero → **TINKL. showcase** → **Contractor Growth Suite** → The Lineup → 60-second install guide → closing CTA. Founding Clinics card moved with the TINKL. section (it lives inside it), content untouched.
+- TINKL. kicker "Also from TECHGURU Studio" → "The flagship · TECHGURU Studio" (it leads now; "also" no longer fits).
+- Suite keeps its "one connected workflow" framing (1 Estimate Closer wins the job → 2 Contractor Pro runs the crew → 3 Review Rocket gets the review). The three flow nodes are now links to the individual cards (`#estimate-closer`, `#contractor-pro`, `#review-rocket`) so each app stays one tap from its own install/purchase card; suite copy "install them free from their cards above" → "below" (cards now follow the suite). One CSS line added: `a.pg-node{color:inherit;text-decoration:none}`.
+- Lineup cards reordered so the suite apps lead in suite order and renumbered: 01 Estimate Closer, 02 Contractor Pro, 03 Review Rocket, 04 Custom PWA, 05 TerraScope, 06 DemoGlide. Every card's links, prices, and buy asides unchanged.
+- Hero jump chips reordered: TINKL. → Estimate Closer → Review Rocket → Custom Web Apps → TerraScope → DemoGlide.
+- No other copy, pricing, or files changed. Meta description order left as-is (metadata, not presentation).
+
+**How it was verified (local preview, python http.server, headless Chromium):**
+- Before/after full-page screenshots at 1440px and 390px saved in `~/workspace/your_files/tinkl-first-reorder/` (NOT committed). Page height identical before/after (8925px desktop, 14585px mobile) — no layout breakage; desktop TINKL. section and mobile suite section visually inspected.
+- Anchor integrity: every `href="#…"` on the page resolves to an existing id (0 dangling). Tag balance OK (section 6/6, article 6/6, aside 9/9, div 67/67).
+
+**Flagged, NOT changed:** homepage `index.html` `.va-grid` still presents Contractor Pro → Review Rocket → Estimate Closer above the TINKL. card — same ordering problem; Lucas to decide.
+
+**Needs Lucas's tap:** review + merge the PR for branch `reorder/products-tinkl-first` on GitHub. After merge, GitHub Pages deploys from main automatically.
