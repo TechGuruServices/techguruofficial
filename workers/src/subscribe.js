@@ -97,7 +97,7 @@ const sendViaWeb3Forms = async (email, source, web3FormsKey) => {
   const payload = {
     access_key: web3FormsKey,
     subject: `New Newsletter Subscription via ${source}`,
-    from_name: 'TechGuru Subscription Module',
+    from_name: 'TECHGURU Studio Subscription Module',
     email: email,
     'Source': source
   };

@@ -437,8 +437,8 @@ document.addEventListener('DOMContentLoaded', () => {
           },
           body: JSON.stringify({
             access_key: '79ea5629-dbba-4cfe-95e6-930e25f542e5',
-            subject: 'New Newsletter Signup — TechGuru',
-            from_name: 'TechGuru Website',
+            subject: 'New Newsletter Signup — TECHGURU Studio',
+            from_name: 'TECHGURU Studio Website',
             email,
             message: 'Newsletter signup from: exit_popup'
           })
@@ -490,8 +490,8 @@ document.addEventListener('DOMContentLoaded', () => {
           },
           body: JSON.stringify({
             access_key: '79ea5629-dbba-4cfe-95e6-930e25f542e5',
-            subject: 'New Newsletter Signup — TechGuru',
-            from_name: 'TechGuru Website',
+            subject: 'New Newsletter Signup — TECHGURU Studio',
+            from_name: 'TECHGURU Studio Website',
             email,
             message: 'Newsletter signup from: newsletter'
           })
@@ -567,8 +567,8 @@ document.addEventListener('DOMContentLoaded', () => {
           },
           body: JSON.stringify({
             access_key: '79ea5629-dbba-4cfe-95e6-930e25f542e5',
-            subject: 'New Contact Form Submission — TechGuru',
-            from_name: 'TechGuru Website',
+            subject: 'New Contact Form Submission — TECHGURU Studio',
+            from_name: 'TECHGURU Studio Website',
             name, email,
             'Company': company || '—',
             'Phone': phone || '—',

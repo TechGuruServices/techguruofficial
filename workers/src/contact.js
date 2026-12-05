@@ -103,7 +103,7 @@ const validateContactRequest = (body) => {
       name: sanitizeText(body.name, 100),
       email: body.email.toLowerCase().trim(),
       message: sanitizeText(body.message, 5000),
-      subject: body.subject ? sanitizeText(body.subject, 200) : 'New TechGuru Contact Form Submission',
+      subject: body.subject ? sanitizeText(body.subject, 200) : 'New TECHGURU Studio Contact Form Submission',
       company: body.company ? sanitizeText(body.company, 100) : 'Not provided',
       phone: body.phone ? sanitizeText(body.phone, 20) : 'Not provided',
       service: body.service ? sanitizeText(body.service, 50) : 'General Inquiry',
@@ -174,7 +174,7 @@ const sendViaWeb3Forms = async (data, web3FormsKey) => {
   const payload = {
     access_key: web3FormsKey,
     subject: data.subject || 'New Contact Form Submission',
-    from_name: 'TechGuru Automated System',
+    from_name: 'TECHGURU Studio Automated System',
     name: data.name,
     email: data.email,
     message: data.message,
@@ -289,7 +289,7 @@ export const handleContact = async (request, env, ctx, origin) => {
 
     // Send Telegram Notification
     ctx.waitUntil((async () => {
-      const tgMessage = `🚀 <b>New TechGuru Lead!</b>\n\n` +
+      const tgMessage = `🚀 <b>New TECHGURU Studio Lead!</b>\n\n` +
         `👤 <b>Name:</b> ${validation.data.name}\n` +
         `📧 <b>Email:</b> ${validation.data.email}\n` +
         `💼 <b>Service:</b> ${validation.data.service}\n` +

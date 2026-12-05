@@ -3,7 +3,8 @@
 ## Current state snapshot
 
 - Site: GitHub Pages from `main`. Homepage + `/products` now link the Contractor Pro live demo (PR #59 merged).
-- Products page presentation order (Lucas directive, Dec 5, 2026): TINKL. FIRST (flagship), Contractor Growth Suite second, then the lineup with suite apps leading (Estimate Closer → Contractor Pro → Review Rocket). Implemented on branch `reorder/products-tinkl-first` — PR pending Lucas's merge; nothing deployed until he merges. NOTE: homepage (`index.html`) `.va-grid` still ranks Contractor Pro / Review Rocket / Estimate Closer above the TINKL. card — flagged to Lucas, NOT changed (his call).
+- Products page presentation order (Lucas directive, Dec 5, 2026): TINKL. FIRST (flagship), Contractor Growth Suite second, then the lineup with suite apps leading (Estimate Closer → Contractor Pro → Review Rocket). PR #60 MERGED Dec 5, 2026 (main @ 0723c7f) and visually audited headless (desktop + mobile) the same day — order, suite anchor links, and lineup numbering all confirmed; no page errors. NOTE: homepage (`index.html`) `.va-grid` still ranks Contractor Pro / Review Rocket / Estimate Closer above the TINKL. card — flagged to Lucas, NOT changed (his call: products page only, for now).
+- Business-name audit (Lucas directive, Dec 5, 2026): every business-name context must read "TECHGURU Studio" — bare "TECHGURU" / "TechGuru" in headers, footers, © lines, titles/meta, manifest, alt text, and user-visible JS/Worker strings fixed on branch `fix/techguru-studio-name-audit` (PR pending Lucas's merge). Product names ("DemoGlide by TECHGURU", "TECHGURU Review Rocket", "TECHGURU AI") intentionally left as-is. Two image assets still display the bare wordmark as text — `images/og-image.png` and `images/techguru-logo-lockup.png` — flagged to Lucas, NOT regenerated. Worker (`workers/src/*`) string fixes take effect only on the next Worker deploy.
 - Contractor Pro: live demo https://demo.crm.techguruofficial.us (demo login admin@contractor.local), production https://crm.techguruofficial.us, Microsoft Store https://apps.microsoft.com/detail/9N1V9390VPVR. $9.99/mo after a 14-day free trial.
 - Untracked local files NOT part of any commit: `links.html` is tracked upstream now; `workers/deploy-techguru-api.py` and `.preview-step5/` (local preview screenshots) are untracked — leave alone.
 
@@ -48,3 +49,30 @@
 **Flagged, NOT changed:** homepage `index.html` `.va-grid` still presents Contractor Pro → Review Rocket → Estimate Closer above the TINKL. card — same ordering problem; Lucas to decide.
 
 **Needs Lucas's tap:** review + merge the PR for branch `reorder/products-tinkl-first` on GitHub. After merge, GitHub Pages deploys from main automatically.
+
+---
+
+## HANDOFF: Site-wide business-name audit — "TECHGURU Studio" everywhere the business is named
+
+**2026-12-05 22:57 UTC / 03:57 PM MST — TECHGURU-MUSE (subagent)**
+
+**What changed (branch `fix/techguru-studio-name-audit`, from main @ 0723c7f — PR #60 already merged, so NOT stacked):** 36 name fixes across 19 files. Every page title, © line, and JSON-LD Organization name already read "TECHGURU Studio"; the defects were in headers, alt/aria text, the PWA manifest, and user-visible JS/Worker strings.
+
+- `success.html` — header brand link: visible text `TECHGURU` → `TECHGURU Studio`, logo alt → "TECHGURU Studio logo".
+- `site.webmanifest` — `name` and `short_name`: `TECHGURU` → `TECHGURU Studio`.
+- `LICENSE` — copyright holder + permission reference → TECHGURU Studio (2).
+- `demo-capture-privacy.html`, `estimate-closer-privacy.html`, `review-rocket-privacy.html` — header logo-link `aria-label="TECHGURU — home"` → "TECHGURU Studio — home" (3).
+- `guides/ai-widget-guide.html`, `guides/pricing-guide.html`, `guides/website-checklist.html`, `estimate-closer.html`, `free-guides.html` — logo `alt="TechGuru logo"` → "TECHGURU Studio logo" (5).
+- `terrascope-privacy.html` — closing sign-off `*TECHGURU — Build. Brand. Automate.*` → `*TECHGURU Studio — …*`.
+- `index.html` — screen-reader labels `TechGuru AI …` → `TECHGURU AI …` (2; product name kept, variant spelling fixed).
+- `js/chat-widget.js` — greeting "I'm the TechGuru assistant" → "I'm the TECHGURU Studio assistant"; lead email subject/from_name → TECHGURU Studio (3).
+- `js/scripts.js` — newsletter + contact email subjects/from_names `TechGuru` → `TECHGURU Studio` (6).
+- `workers/src/chat.js` — AI system-prompt business references → "TECHGURU Studio" / "TECHGURU Studio's" (3; "TECHGURU AI Assistant" product name kept). `workers/src/contact.js` (3), `workers/src/subscribe.js` (1), `workers/src/index.js` (1) — email/Telegram/API strings → TECHGURU Studio. **These Worker strings take effect only on the next Worker deploy; the site merge does not redeploy the Worker.**
+
+**Left as-is on purpose (judgment calls, reported to Lucas):** product names/attributions — "DemoGlide by TECHGURU" (title/meta/H1/body, demo-capture-privacy.html), "TECHGURU Review Rocket" (review-rocket-privacy.html), "TECHGURU AI" chat-widget title (index.html), TerraScope demo estimate-sheet brand `TECHGURU` (terrascope-demo/index.html bs-brand — a generated sample document header, not the site's own header), and two body-copy business references "the TECHGURU website" in estimate-closer-privacy.html (lines 46, 83 — flagged, not guessed). All code comments, console strings, URLs/emails/domains, code identifiers, worker docs/metadata untouched.
+
+**Image assets flagged (NOT regenerated):** `images/og-image.png` (the social share card) displays the giant wordmark "TECHGURU" with no "Studio"; `images/techguru-logo-lockup.png` displays "TECHGURU" text under the shield. `images/techguru-logo.png` and `images/logo-dark-512.png` are icon-only — clean.
+
+**How it was verified:** full-repo sweep before/after (grep, all text assets) — post-fix, zero remaining business-name-context occurrences and zero "TECHGURU Studio Studio" doublings. Headless Chromium renders of the branch: success.html header brand reads "TECHGURU Studio" (desktop 1440 + mobile 390), terrascope-privacy.html sign-off renders "TECHGURU Studio", index.html footer sanity — no page errors. Also completed the Task 1 visual audit of PR #60 on the merged main (local headless render of origin/main; VM Chromium cannot egress to the live origin — curl confirms the live page carries the merged order): TINKL. first, Suite second, lineup 01 Estimate Closer → 02 Contractor Pro → 03 Review Rocket → 04 Custom PWA → 05 TerraScope → 06 DemoGlide, suite step links land on #estimate-closer / #contractor-pro / #review-rocket, 0 page errors. Screenshots: `~/workspace/your_files/products-audit/`.
+
+**Needs Lucas's tap:** review + merge the PR for branch `fix/techguru-studio-name-audit` on GitHub. Site changes deploy via GitHub Pages on merge; Worker strings need a separate Worker deploy whenever he next does one.

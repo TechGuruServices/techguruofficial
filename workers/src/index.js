@@ -55,7 +55,7 @@ export default {
     // Route to appropriate handler
     if (url.pathname === '/api/health' && request.method === 'GET') {
       return new Response(
-        JSON.stringify({ status: 'ok', message: 'TechGuru API is running' }),
+        JSON.stringify({ status: 'ok', message: 'TECHGURU Studio API is running' }),
         {
           status: 200,
           headers: {
