@@ -71,7 +71,7 @@
     <nav>
       <a href="https://techguruofficial.us">Home</a>
       <a href="/products.html">Products</a>
-      <a href="https://techguruofficial.us#contact">Contact</a>
+      <a href="https://techguruofficial.us#booking">Contact</a>
     </nav>
   </div>
 </header>
@@ -81,20 +81,20 @@
     <div class="card">
       <div class="check">✓</div>
       <h1>Payment <span class="grad">successful.</span></h1>
-      <p class="sub" id="headline">You're in. Your purchase is confirmed and your delivery email is on its way.</p>
+      <p class="sub" id="headline">You're in — your purchase is confirmed. Here's what happens next.</p>
 
       <div class="steps">
         <div class="step">
           <div class="n">1</div>
-          <p><strong>Check your inbox.</strong> Your receipt from Stripe and a delivery email from TECHGURU Studio with your download + setup instructions are on the way (give it a couple of minutes, and check spam).</p>
+          <p><strong>Check your inbox.</strong> Stripe has emailed your payment receipt. Anything your purchase includes — a license key, a download, or setup instructions — is sent by email from TECHGURU Studio within a few minutes (check your spam folder, just in case).</p>
         </div>
         <div class="step">
           <div class="n">2</div>
-          <p><strong>Install the extension</strong> from the link in your delivery email, then open it and enter your business details.</p>
+          <p><strong>Follow the steps for what you bought.</strong> Software purchases include their own activation or install instructions in that email. Bought a service or a plan instead? There's nothing to install — your purchase is confirmed on our end.</p>
         </div>
         <div class="step">
           <div class="n">3</div>
-          <p><strong>Launch your first request.</strong> Finish a job, tap once, and watch the reviews roll in.</p>
+          <p><strong>We take it from there.</strong> For project deposits and care plans, TECHGURU Studio will reach out within one business day to schedule your kickoff. Questions in the meantime? Tap Need Help? below.</p>
         </div>
       </div>
 
@@ -102,7 +102,7 @@
 
       <div class="cta-row">
         <a class="btn btn-primary" href="/products.html">Back to Products</a>
-        <a class="btn btn-ghost" href="https://techguruofficial.us#contact">Need Help?</a>
+        <a class="btn btn-ghost" href="https://techguruofficial.us#booking">Need Help?</a>
       </div>
     </div>
   </div>
@@ -135,7 +135,7 @@
         <ul>
           <li><a href="/#services">Services</a></li><li><a href="/#process">Process</a></li>
           <li><a href="/products.html">Products</a></li><li><a href="/#faq">FAQ</a></li>
-          <li><a href="/#portfolio">Portfolio</a></li><li><a href="/#contact">Contact</a></li>
+          <li><a href="/#portfolio">Portfolio</a></li><li><a href="/#booking">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -166,7 +166,7 @@
     // Landed here without a checkout session — keep it graceful.
     document.getElementById('refRow').style.display = 'none';
     document.getElementById('headline').textContent =
-      'If you just completed a purchase, your delivery email is on its way. Otherwise, browse our products to get started.';
+      'If you just completed a purchase, your receipt is on its way from Stripe and your next steps are below. Otherwise, browse our products to get started.';
   }
 })();
 </script>
