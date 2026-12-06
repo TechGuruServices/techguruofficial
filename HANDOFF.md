@@ -76,3 +76,17 @@
 **How it was verified:** full-repo sweep before/after (grep, all text assets) — post-fix, zero remaining business-name-context occurrences and zero "TECHGURU Studio Studio" doublings. Headless Chromium renders of the branch: success.html header brand reads "TECHGURU Studio" (desktop 1440 + mobile 390), terrascope-privacy.html sign-off renders "TECHGURU Studio", index.html footer sanity — no page errors. Also completed the Task 1 visual audit of PR #60 on the merged main (local headless render of origin/main; VM Chromium cannot egress to the live origin — curl confirms the live page carries the merged order): TINKL. first, Suite second, lineup 01 Estimate Closer → 02 Contractor Pro → 03 Review Rocket → 04 Custom PWA → 05 TerraScope → 06 DemoGlide, suite step links land on #estimate-closer / #contractor-pro / #review-rocket, 0 page errors. Screenshots: `~/workspace/your_files/products-audit/`.
 
 **Needs Lucas's tap:** review + merge the PR for branch `fix/techguru-studio-name-audit` on GitHub. Site changes deploy via GitHub Pages on merge; Worker strings need a separate Worker deploy whenever he next does one.
+
+---
+
+## HANDOFF: Remove internal-note caption under TINKL. loader video (products page)
+
+**2026-12-06 02:14 UTC / 2026-12-05 19:14 MST — TECHGURU-MUSE**
+
+**What changed (branch `fix/products-loader-caption`, from main @ 45567f7):**
+- `products.html` — deleted the visible caption line under the TINKL. loader video in the flagship section: "The official loader — paw fades into Honey on first launch". Lucas flagged it from his phone screenshot of the live products page: it reads as an internal production note, not customer copy. The loader video itself is unchanged (its aria-label stays — that's a screen-reader description, not visible text).
+- Nothing else touched. Same note-style line also exists on the homepage (`index.html`, feature bullet "Official loader: paw fades into Honey on first launch") — NOT changed here; Lucas scoped this fix to the products page and it is flagged to him separately.
+
+**How it was verified:** grep on the branch confirms zero remaining `tk-vid-cap` occurrences in products.html; the surrounding `.tk-visual` block is intact (video tag + closing tags unchanged).
+
+**Needs Lucas's tap:** review + merge the PR on GitHub. GitHub Pages deploys from main after merge.
