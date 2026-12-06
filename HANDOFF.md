@@ -90,3 +90,17 @@
 **How it was verified:** grep on the branch confirms zero remaining `tk-vid-cap` occurrences in products.html; the surrounding `.tk-visual` block is intact (video tag + closing tags unchanged).
 
 **Needs Lucas's tap:** review + merge the PR on GitHub. GitHub Pages deploys from main after merge.
+
+---
+
+## HANDOFF: Remove internal-note feature bullet from homepage TINKL. card
+
+**2026-12-06 02:45 UTC / 2026-12-05 19:45 MST — TECHGURU-MUSE**
+
+**What changed (branch `fix/homepage-loader-bullet`, from main @ f37bdee):**
+- `index.html` — removed the first feature bullet in the homepage TINKL. card's `.pf-features` list: "Official loader: paw fades into Honey on first launch". Same internal production note Lucas had removed from the products page (PR #62, merged); he ordered this twin removed too ("TAKE CARE OF THIS TOO"). The remaining three bullets are unchanged: one-click vet-ready PDF health reports, medication reminders and weight tracking, free PWA.
+- Nothing else touched.
+
+**How it was verified:** grep on the branch confirms zero remaining "Official loader" occurrences in index.html; the `.pf-features` list renders the three remaining bullets intact.
+
+**Needs Lucas's tap:** review + merge the PR on GitHub. GitHub Pages deploys from main after merge.
