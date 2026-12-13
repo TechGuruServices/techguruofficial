@@ -1310,17 +1310,13 @@ html{padding-top:env(safe-area-inset-top,0px)}
     var raf = null;
     function render(now) {
       cards.forEach(function (c) {
-        if (!c.visible) return;
         var t = now / 1000 + c.phase;
-        if (c.seen && c.enter < 1) c.enter = Math.min(1, c.enter + 0.011);
-        var e = 1 - Math.pow(1 - c.enter, 3);
         c.px += ((c.active ? c.tx : 0) - c.px) * 0.05;
         c.py += ((c.active ? c.ty : 0) - c.py) * 0.05;
         var m = motion(c, t);
-        c.el.style.transform = 'perspective(900px) translateY(' + ((1 - e) * 40).toFixed(2) + 'px)' +
-          ' rotateX(' + ((1 - e) * -16 - c.py * 0.3).toFixed(2) + 'deg)' +
-          ' rotateY(' + (c.px * 0.3).toFixed(2) + 'deg) scale(' + (0.95 + e * 0.05).toFixed(3) + ')';
-        c.el.style.opacity = e.toFixed(3);
+        c.el.style.transform = 'perspective(900px) rotateX(' + (-c.py * 0.3).toFixed(2) + 'deg)' +
+          ' rotateY(' + (c.px * 0.3).toFixed(2) + 'deg)';
+        c.el.style.opacity = '1';
         c.el.style.setProperty('--ry', (m.ry + c.px).toFixed(2) + 'deg');
         c.el.style.setProperty('--rx', (m.rx - c.py).toFixed(2) + 'deg');
         c.el.style.setProperty('--rz', m.rz.toFixed(2) + 'deg');
@@ -1344,55 +1340,32 @@ html{padding-top:env(safe-area-inset-top,0px)}
 
 </script>
 
-<!-- C Follow locked in (Lucas picked C, 2026-12-11): CSS-first lean + touch/hover tilt on non-Suite cards; JS pointer vars enhancement only. -->
+<!-- B Mix (Lucas direction 2026-12-13, supersedes Follow): pure-CSS 15s cycle,
+     3 gentle variations ~5s each, neutral pose at each boundary, staggered per card
+     so icons never move in sync. No global pointer-follow. -->
 <style>
-body .pc-icon,body .pc:hover .pc-icon{animation:pv-c-idle 4.6s ease-in-out infinite}
-body .tk-icon3d{animation:pv-c-idle 4.6s ease-in-out infinite}
-@keyframes pv-c-idle{
-  0%,100%{transform:translate(-6px,0) rotateX(4deg) rotateY(-14deg) scale(1.02)}
-  50%{transform:translate(6px,-4px) rotateX(4deg) rotateY(14deg) scale(1.05)}}
-body .pc-icon img,body .tk-icon3d img{animation:none;
-  transition:transform .35s ease-out;
-  transform:translate(calc(var(--pv-x,0)*6px),calc(var(--pv-y,0)*4px))
-    rotateX(calc(var(--pv-y,0)*-10deg)) rotateY(calc(var(--pv-x,0)*16deg)) scale(1.02)}
-body .pc:active .pc-icon img,body .tk-icon3d:active img{
-  transform:translate(calc(var(--pv-x,0)*8px + 3px),-4px)
-    rotateX(-8deg) rotateY(calc(var(--pv-x,0)*18deg + 14deg)) scale(1.1)}
-@media (hover:hover){
-  body .pc:hover .pc-icon img{
-    transform:translate(calc(var(--pv-x,0)*6px + 3px),-4px)
-      rotateX(-6deg) rotateY(calc(var(--pv-x,0)*16deg + 12deg)) scale(1.07)}}
+body .pc-icon,body .pc:hover .pc-icon{animation:pv-b-mix 15s ease-in-out infinite}
+body .tk-icon3d img{animation:pv-b-mix 15s ease-in-out infinite;animation-delay:-1.25s}
+body .pc-item:nth-child(2) .pc-icon{animation-delay:-2.5s}
+body .pc-item:nth-child(3) .pc-icon{animation-delay:-5s}
+body .pc-item:nth-child(4) .pc-icon{animation-delay:-7.5s}
+body .pc-item:nth-child(5) .pc-icon{animation-delay:-10s}
+body .pc-item:nth-child(6) .pc-icon{animation-delay:-12.5s}
+@keyframes pv-b-mix{
+  0%,33.333%,66.666%,100%{transform:translate(0,0) rotateX(5deg) rotateY(0deg) rotateZ(0deg) scale(1)}
+  16.666%{transform:translate(0,-10px) rotateX(2deg) rotateY(10deg) scale(1.03)}
+  41.666%{transform:translate(-8px,-3px) rotateX(5deg) rotateY(-14deg) rotateZ(-2.5deg)}
+  58.333%{transform:translate(8px,-3px) rotateX(5deg) rotateY(14deg) rotateZ(2.5deg)}
+  83.333%{transform:translate(0,-4px) rotateX(-6deg) rotateY(-8deg) scale(1.06)}}
+body .pc-icon img{animation:none;transform:translateZ(36px)}
 @media (prefers-reduced-motion:reduce){
-  body .pc-icon,body .tk-icon3d,body .pc-icon img,body .tk-icon3d img{
-    animation:none!important;transition:none;transform:rotateX(6deg) rotateY(-8deg)}}
+  body .pc-icon,body .tk-icon3d img{animation:none!important;transform:rotateX(6deg) rotateY(-8deg)}}
 </style>
-<script>
-/* Enhancement only: pointer-follow vars. Follow lean/tilt is pure CSS. */
-(function(){
-  var root=document.documentElement;
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tx=0,ty=0,cx=0,cy=0,raf=null,idle=null;
-  function ease(){cx+=(tx-cx)*0.07;cy+=(ty-cy)*0.07;
-    root.style.setProperty('--pv-x',cx.toFixed(3));
-    root.style.setProperty('--pv-y',cy.toFixed(3));
-    raf=(Math.abs(tx-cx)>0.001||Math.abs(ty-cy)>0.001)?requestAnimationFrame(ease):null;}
-  function kick(){if(!raf&&!reduced)raf=requestAnimationFrame(ease);}
-  function onPointer(e){
-    if(reduced)return;
-    tx=Math.max(-1,Math.min(1,(e.clientX/window.innerWidth)*2-1));
-    ty=Math.max(-1,Math.min(1,(e.clientY/window.innerHeight)*2-1));
-    kick();clearTimeout(idle);
-    idle=setTimeout(function(){tx=0;ty=0;kick();},2500);}
-  window.addEventListener('pointermove',onPointer,{passive:true});
-  window.addEventListener('pointerdown',onPointer,{passive:true});
-  window.addEventListener('touchmove',function(e){if(e.touches[0])onPointer(e.touches[0]);},{passive:true});
-  window.addEventListener('touchstart',function(e){if(e.touches[0])onPointer(e.touches[0]);},{passive:true});
-})();
-</script>
 <!-- Suite number badges sit outside the 3D scene so they render whole (2026-12-12) -->
 <style>
-.pg-node-3d{position:relative}
-.pg-node-3d>.pg-node-badge{position:absolute;top:33px;right:calc(50% - 62px);z-index:5;transform:none}
+.pg-node-3d{position:relative;transform-style:flat}
+.pg-node-3d>.pg-scene{position:relative;z-index:0}
+.pg-node-3d>.pg-node-badge{position:absolute;top:33px;right:calc(50% - 62px);z-index:50;transform:none;pointer-events:none}
 @media(max-width:700px){.pg-node-3d>.pg-node-badge{top:34px;right:calc(50% - 65px)}}
 </style>
 </body>
